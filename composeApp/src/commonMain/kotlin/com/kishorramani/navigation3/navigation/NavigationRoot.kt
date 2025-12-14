@@ -10,7 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.kishorramani.navigation3.scenes.ListDetailScene
+import com.kishorramani.navigation3.scenes.rememberListDetailStrategy
 import com.kishorramani.navigation3.screens.TodoDetailsScreen
 import com.kishorramani.navigation3.screens.TodoListScreen
 
@@ -41,23 +44,30 @@ fun NavigationRoot(
                 .fillMaxSize()
                 .padding(innerPadding),
             onBack = navigator::goBack,
+            sceneStrategy = rememberListDetailStrategy(),
             entries = navigationState.toEntries(
                 entryProvider {
-                    entry<Route.TodoList> {
+                    entry<Route.TodoList>(
+                        metadata = ListDetailScene.listPane()
+                    ) {
                         TodoListScreen(
                             onTodoClick = {
                                 navigator.navigate(Route.TodoDetail(it))
                             }
                         )
                     }
-                    entry<Route.TodoFavourite> {
+                    entry<Route.TodoFavourite>(
+                        metadata = ListDetailScene.listPane()
+                    ) {
                         TodoListScreen(
                             onTodoClick = {
                                 navigator.navigate(Route.TodoDetail(it))
                             }
                         )
                     }
-                    entry<Route.TodoDetail> {
+                    entry<Route.TodoDetail>(
+                        metadata = ListDetailScene.detailPane()
+                    ) {
                         TodoDetailsScreen(
                             todo = it.todo
                         )
