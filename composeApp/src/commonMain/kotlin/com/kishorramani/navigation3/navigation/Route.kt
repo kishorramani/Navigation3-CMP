@@ -15,5 +15,8 @@ sealed interface Route : NavKey {
     data class TodoDetail(val todo: String) : Route
 
     @Serializable
-    data object Settings: NavKey
+    data object Settings: Route
+
+    @Serializable
+    data object ChangeSetting: Route
 }

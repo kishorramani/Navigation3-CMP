@@ -3,6 +3,7 @@ package com.kishorramani.navigation3.navigation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -10,10 +11,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.kishorramani.navigation3.screens.ChangeSettingScreen
 import com.kishorramani.navigation3.scenes.ListDetailScene
 import com.kishorramani.navigation3.scenes.rememberListDetailStrategy
+import com.kishorramani.navigation3.screens.SettingScreen
 import com.kishorramani.navigation3.screens.TodoDetailsScreen
 import com.kishorramani.navigation3.screens.TodoListScreen
 
@@ -28,6 +30,7 @@ fun NavigationRoot(
     val navigator = remember {
         Navigator(navigationState)
     }
+    val resultStore = rememberResultStore()
     Scaffold(
         modifier = modifier,
         bottomBar = {
@@ -73,12 +76,21 @@ fun NavigationRoot(
                         )
                     }
                     entry<Route.Settings> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("Settings")
-                        }
+                        SettingScreen(
+                            resultStore = resultStore,
+                            onChangeSettingClick = {
+                                navigator.navigate(Route.ChangeSetting)
+                            }
+                        )
+                    }
+
+                    entry<Route.ChangeSetting> {
+                        ChangeSettingScreen(
+                            resultStore = resultStore,
+                            onSave = {
+                                navigator.goBack()
+                            }
+                        )
                     }
                 },
             ),
