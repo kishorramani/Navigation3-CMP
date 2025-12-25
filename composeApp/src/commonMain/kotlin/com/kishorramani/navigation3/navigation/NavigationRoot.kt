@@ -1,5 +1,12 @@
 package com.kishorramani.navigation3.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -47,6 +54,16 @@ fun NavigationRoot(
                 .fillMaxSize()
                 .padding(innerPadding),
             onBack = navigator::goBack,
+            transitionSpec = {
+                slideInHorizontally(animationSpec = tween(durationMillis = 1000)) { it } + fadeIn(animationSpec = tween(durationMillis = 1000))togetherWith
+                        slideOutHorizontally(animationSpec = tween(durationMillis = 1000)) { -it } + fadeOut(animationSpec = tween(durationMillis = 1000))
+            },
+            popTransitionSpec = {
+                slideInHorizontally { -it } + fadeIn() togetherWith slideOutHorizontally { it } + fadeOut()
+            },
+            predictivePopTransitionSpec = {
+                slideInHorizontally { -it } + fadeIn() togetherWith slideOutHorizontally { it } + fadeOut()
+            },
             sceneStrategy = rememberListDetailStrategy(),
             entries = navigationState.toEntries(
                 entryProvider {
